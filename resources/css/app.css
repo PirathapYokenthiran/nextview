@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide scrollbar (side + bottom) but keep scroll behavior */
+@layer utilities {
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* Vbox TV theme utilities */
+@layer utilities {
+    .text-balance { text-wrap: balance; }
+}
+
+/* Smooth scroll for anchor links */
+html { scroll-behavior: smooth; }
+
+/* Remove all focus outlines/rings so no blue or colored border appears */
+input:focus,
+input:focus-visible,
+button:focus,
+button:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Hero row: 3 columns visible (33.33vw each); strip 333.33vw, 10 slides; seamless loop. */
+.hero-row-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.hero-row-strip {
+    display: flex;
+    height: 100%;
+    flex-shrink: 0;
+    gap: 0;
+    width: 333.33vw;
+}
+.hero-slide {
+    position: relative;
+    flex: 0 0 33.33vw;
+    width: 33.33vw;
+    min-width: 33.33vw;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.65;
+}
+.hero-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+/* Third row: images centered and in a straight line (height unchanged) */
+.hero-row-track--row3 {
+    align-items: center;
+}
+.hero-row-track--row3 .hero-row-strip {
+    align-items: center;
+}
+.hero-row-track--row3 .hero-slide {
+    flex-shrink: 0;
+}
+
+@keyframes hero-scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@keyframes hero-scroll-right {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+.animate-hero-scroll-left {
+    animation: hero-scroll-left 45s linear infinite;
+    animation-fill-mode: none;
+}
+.animate-hero-scroll-right {
+    animation: hero-scroll-right 45s linear infinite;
+    animation-fill-mode: none;
+}
+
+/* Brand carousel: infinite horizontal scroll */
+@keyframes brand-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.animate-brand-scroll {
+    animation: brand-scroll 30s linear infinite;
+}
+
+/* Framer Motion: smoother compositing on animated blocks */
+[data-framer-component-type] {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.coverage-card-wrapper {
+    perspective: 1200px;
+}
+.coverage-card {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.coverage-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+}
+.coverage-card .card-flag {
+    transition: transform 0.3s ease;
+}
+.coverage-card:hover .card-flag {
+    transform: scale(1.05);
+}
+
+/* Services page: row 2 cards reveal on scroll */
+.services-row2-wrapper .service-card-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    pointer-events: none;
+}
+.services-row2-wrapper.section-in-view .service-card-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.services-row2-wrapper.section-in-view .service-card-reveal:nth-child(1) { transition-delay: 0.08s; }
+.services-row2-wrapper.section-in-view .service-card-reveal:nth-child(2) { transition-delay: 0.18s; }
+.services-row2-wrapper.section-in-view .service-card-reveal:nth-child(3) { transition-delay: 0.28s; }
+
+/* Who We Are stat cards - cutout on top-left and bottom-right */
+.about-stat-card {
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+/* Notched badge: rounded square with inward notches on all four sides */
+.badge-notched {
+    clip-path: polygon(
+        0% 12%, 38% 0%, 42% 0%, 50% 10%, 58% 0%, 62% 0%, 100% 12%,
+        100% 38%, 100% 42%, 90% 50%, 100% 58%, 100% 62%, 100% 88%,
+        62% 100%, 58% 100%, 50% 90%, 42% 100%, 38% 100%, 0% 88%,
+        0% 62%, 0% 58%, 10% 50%, 0% 42%, 0% 38%, 0% 12%
+    );
+    border-radius: 9999px; /* fallback soft shape if clip-path not supported */
+}
